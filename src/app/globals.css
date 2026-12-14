@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  /* Original INMOB Brand Palette */
+  --inmob-plum: #413040;
+  --inmob-plum-deep: #2e202d;
+  --inmob-stone: #6c6368;
+  --inmob-linen: #e8e4dc;
+  --inmob-parchment: #f0eeeb;
+  --inmob-cypress: #44594e;
+  --inmob-sage: #6e7362;
+  --inmob-sage-hover: #5c6152;
+  --inmob-ink: #1c1a1b;
+  --inmob-ink-muted: #554f52;
+  --inmob-canvas: #ffffff;
+  --inmob-hairline: rgba(65, 48, 64, 0.14);
+  --inmob-hairline-strong: rgba(65, 48, 64, 0.28);
+
+  /* Typography */
+  --font-sans: var(--font-raleway), "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--inmob-ink);
+    background-color: var(--inmob-canvas);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--inmob-plum);
+    color: #ffffff;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--inmob-plum);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial-sans {
+  font-family: var(--font-sans);
+}
+
+/* Performance for long property catalogs */
+.catalog-item-visibility {
+  content-visibility: auto;
+  contain-intrinsic-size: 460px;
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
+/* Editorial prose styling for blog articles and property descriptions */
+.editorial-prose {
+  color: var(--inmob-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-display);
+  color: var(--inmob-plum);
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-sans);
+  color: var(--inmob-plum);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.35rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.editorial-prose strong {
+  font-weight: 600;
+  color: var(--inmob-plum-deep);
+}
+
+.editorial-prose a {
+  color: var(--inmob-cypress);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editorial-prose blockquote {
+  border-left: 2px solid var(--inmob-plum);
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--inmob-plum);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
